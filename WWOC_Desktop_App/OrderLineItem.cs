@@ -45,7 +45,7 @@ namespace WWOC_Desktop_App
             SqlCommand getInfo = new SqlCommand("SELECT * FROM Parts WHERE partID ='" + partID + "'", cnn);
             SqlDataReader reader = getInfo.ExecuteReader(); reader.Read();
             itemDesc = partDesc;
-            unitPrice = Convert.ToInt32(reader["costUSD"]);
+            unitPrice = Convert.ToSingle(reader["costUSD"]);
             vendorID = Convert.ToInt32(reader["vendorID"]);
             qtyOH = Convert.ToInt32(reader["qty"]);
             reader.Close();
@@ -61,7 +61,7 @@ namespace WWOC_Desktop_App
             SqlCommand getInfo = new SqlCommand("SELECT * FROM Parts WHERE partID ='" + partID + "'", cnn);
             SqlDataReader reader = getInfo.ExecuteReader(); reader.Read();
             itemDesc = reader["itemDesc"].ToString();
-            unitPrice = Convert.ToInt32(reader["costUSD"]);
+            unitPrice = Convert.ToSingle(reader["costUSD"]);
             vendorID = Convert.ToInt32(reader["vendorID"]);
             qtyOH = Convert.ToInt32(reader["qty"]);
             reader.Close();

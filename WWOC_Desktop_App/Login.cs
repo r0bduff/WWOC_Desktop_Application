@@ -21,7 +21,7 @@ namespace WWOC_Desktop_App
     //to use panels or tab control for multiple form selection. 
     public partial class Login : Form
     {
-        private SqlConnection cnn = new SqlConnection("Data Source=10.135.85.184;Initial Catalog=GROUP4;User ID=Group4;Password=Grp4s2117");
+        private SqlConnection cnn = new SqlConnection(Properties.Settings.Default.GROUP4ConnectionString);
 
         public Login()
         {

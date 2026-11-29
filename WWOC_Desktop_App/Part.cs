@@ -27,7 +27,7 @@ namespace WWOC_Desktop_App
         public string shipmentTime { get; set; }
         public int locationID { get; set; }
 
-        private SqlConnection cnn = new SqlConnection("Data Source=10.135.85.184;Initial Catalog=GROUP4;User ID=Group4;Password=Grp4s2117");
+        private SqlConnection cnn = new SqlConnection(Properties.Settings.Default.GROUP4ConnectionString);
 
         /* Description: do not use this, but if you want to its here
          * Req: nothing
@@ -158,13 +158,13 @@ namespace WWOC_Desktop_App
          * Req: part class filled
          * Returns: adds new order
          */
-        public void autoOrder()
+        public void autoOrder(int userID)
         {
             if(qtyOH <= reorderPoint)
             {
                 cnn.Open();
                 {
-                    Order partOrder = new Order(14, cnn);
+                    Order partOrder = new Order(userID, cnn);
                     OrderLineItem partNew = new OrderLineItem();
                     {
                         partNew.partID = partID;

@@ -26,7 +26,7 @@ namespace WWOC_Desktop_App
         private Order order;
         private OrderLineItem item;
         private Part part;
-        private SqlConnection cnn = new SqlConnection("Data Source=10.135.85.184;Initial Catalog=GROUP4;User ID=Group4;Password=Grp4s2117");
+        private SqlConnection cnn = new SqlConnection(Properties.Settings.Default.GROUP4ConnectionString);
 
         public MainMenu(int currentUser, int accessLevel)
         {
@@ -138,7 +138,7 @@ namespace WWOC_Desktop_App
 
         private void InitializeTimer()
         {
-            timerUpdate.Interval = 10000;
+            timerUpdate.Interval = 30000; //30 seconds
             timerUpdate.Enabled = true;
             // Hook up timer's tick event handler.  
             this.timerUpdate.Tick += new System.EventHandler(this.timerUpdate_Tick);
@@ -742,7 +742,7 @@ namespace WWOC_Desktop_App
             MessageBox.Show(tbInvQtyTaken.Text + " " + part.itemDesc + " taken from the inventory");
             tbInvQtyTaken.Text = "";
             this.partsTableAdapter.Fill(this.gROUP4DataSetParts.Parts);
-            part.autoOrder();
+            part.autoOrder(currentUserID);
             //update the order tables incase of the event that there was an auto order
             this.ordersTableAdapter.FillBy(this.gROUP4DataSetPendingOrders.Orders);
             this.ordersTableAdapter2.FillByApprovedReceived(this.gROUP4DataSetOrderConfirmation.Orders);

@@ -47,9 +47,11 @@ namespace WWOC_Desktop_App
         public string SendOrderEmails()
         {
             string emailTest = "";
-            for(int i = 0; i < sendOrder.cart.Count; i++)
+            //one email per vendor, not one per part
+            List<int> vendorIDs = sendOrder.cart.Select(item => item.vendorID).Distinct().ToList();
+            for(int i = 0; i < vendorIDs.Count; i++)
             {
-                Vendor tempVendor = new Vendor(sendOrder.cart[i].vendorID);
+                Vendor tempVendor = new Vendor(vendorIDs[i]);
                 toaddr = tempVendor.vendorEmail;
                 vendorID = tempVendor.vendorID;
                 findParts();
@@ -85,6 +87,8 @@ namespace WWOC_Desktop_App
 
         private void calculateFinal()
         {
+            //reset so totals don't carry over from the previous vendor's email
+            subtotal = 0;
             OrderLineItem[] arrCart = partsForOrder.ToArray();
             for (int i = 0; i < arrCart.Length; i++)
             {
@@ -109,8 +113,6 @@ namespace WWOC_Desktop_App
 
         private Boolean SendEmail()
         {
-            calculateFinal();
-
             string approved;
 
             if (sendOrder.approved == true)
