@@ -24,7 +24,7 @@ namespace WWOC_Desktop_App
         public string zip { get; set; }
         public string type { get; set; }
 
-        private SqlConnection cnn = new SqlConnection("Data Source=10.135.85.184;Initial Catalog=GROUP4;User ID=Group4;Password=Grp4s2117");
+        private SqlConnection cnn = new SqlConnection(Properties.Settings.Default.GROUP4ConnectionString);
 
         /* Description: blank constructor class
          * Req: -

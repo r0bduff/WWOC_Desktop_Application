@@ -100,11 +100,18 @@ namespace WWOC_Desktop_App
             {
                 SqlCommand getHighestID = new SqlCommand("SELECT MAX(orderID) AS maxID FROM Orders", cnn);
                 SqlDataReader reader = getHighestID.ExecuteReader(); reader.Read();
-                int getMaxID = Convert.ToInt32(reader["maxID"]); reader.Close();
+                object maxObj = reader["maxID"]; reader.Close();
 
-                SqlCommand checkOrder = new SqlCommand("SELECT totalPrice FROM Orders WHERE orderID= '" + getMaxID + "'", cnn);
-                reader = checkOrder.ExecuteReader(); reader.Read();
-                double totalPrice = Convert.ToDouble(reader["totalPrice"]); reader.Close();
+                //empty Orders table: MAX() is NULL, so treat it as "no draft order" and create one
+                int getMaxID = 0;
+                double totalPrice = -1;
+                if (maxObj != DBNull.Value)
+                {
+                    getMaxID = Convert.ToInt32(maxObj);
+                    SqlCommand checkOrder = new SqlCommand("SELECT totalPrice FROM Orders WHERE orderID= '" + getMaxID + "'", cnn);
+                    reader = checkOrder.ExecuteReader(); reader.Read();
+                    totalPrice = Convert.ToDouble(reader["totalPrice"]); reader.Close();
+                }
 
                 if (totalPrice != 0)
                 {
@@ -210,7 +217,7 @@ namespace WWOC_Desktop_App
                     item.orderID = Convert.ToInt32(reader["orderID"]);
                     item.partID = Convert.ToInt32(reader["partID"]);
                     item.qty = Convert.ToInt32(reader["qty"]);
-                    item.unitPrice = Convert.ToInt32(reader["unitPrice"]);
+                    item.unitPrice = Convert.ToSingle(reader["unitPrice"]);
                     cart.Add(item);
                 }
                 reader.Close();

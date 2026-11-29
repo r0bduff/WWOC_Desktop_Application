@@ -18,17 +18,13 @@ namespace WWOC_Desktop_App
 {
     class DBConfig
     {
-        private static string DATABASE_IP = "10.135.85.184";
-        private static string USERNAME = "Group4";
-        private static string PASSWORD = "Grp4s2117";
-        private static string CATALOG = "GROUP4";
         private static SqlConnection cnn;
 
         public static SqlConnection getConnection()
         {
             try
             {
-                cnn = new SqlConnection("Data Source =" + DATABASE_IP + ";Initial Catalog=" + CATALOG + ";User ID =" + USERNAME + ";Password=" + PASSWORD);
+                cnn = new SqlConnection(Properties.Settings.Default.GROUP4ConnectionString);
             }
             catch(Exception ex)
             {
